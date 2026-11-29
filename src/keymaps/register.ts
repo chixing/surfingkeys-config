@@ -98,9 +98,10 @@ export function registerKeyMappings(aiSelector: AiSelector): void {
     'i',
     '#1Focus Yandex search',
     () => {
-      // Yandex overlays the editable textarea on a hidden form input.
+      // Yandex overlays the editable textarea on a companion form input.
+      // The form action may be /search or /search/; both must match the textarea.
       const searchBox = document.querySelector<HTMLTextAreaElement>(
-        'form[action="/search/"] textarea[role="combobox"]:not(:disabled):not([readonly])',
+        'form:is([action="/search"], [action="/search/"]) textarea[role="combobox"]:not(:disabled):not([readonly])',
       );
       if (searchBox?.getClientRects().length) {
         api.Hints.dispatchMouseClick(searchBox);
