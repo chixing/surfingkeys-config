@@ -128,6 +128,8 @@ export function registerKeyMappings(aiSelector: AiSelector): void {
   // Omnibar Navigation
   api.cmap('<Alt-l>', '<Ctrl-.>');
   api.cmap('<Alt-h>', '<Ctrl-,>');
+  api.cmap('<Ctrl-ArrowRight>', '<Ctrl-.>');
+  api.cmap('<Ctrl-ArrowLeft>', '<Ctrl-,>');
 
   // Copy image shortcut
   api.mapkey('ye', 'Copy image to clipboard', copyImageToClipboard);
